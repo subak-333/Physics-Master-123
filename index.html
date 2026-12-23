@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물리 장인 | 물리 학습 플랫폼</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f8;--card:#fff;--ink:#14213d;--muted:#5d6b85;--line:#d9e0ee;--purple:#2446d8;--mark:#ffdf4d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;
+  background:var(--bg) linear-gradient(#dbe3f1 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#dde5f2 1px,transparent 1px),linear-gradient(90deg,#dde5f2 1px,transparent 1px)}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+header{padding:calc(28px + env(safe-area-inset-top)) 0 18px}
+.brand{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:4px 10px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.25;margin:14px 0 6px;letter-spacing:-.03em}
+h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit}
+.subtitle{margin:0;color:var(--muted);font-size:15px}
+main{margin-bottom:48px}
+.panel{padding:0}
+.nav-tabs{display:flex;gap:4px;background:var(--ink);padding:6px;border-radius:16px;margin-bottom:16px}
+.nav-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#aeb9d4;padding:10px 4px;border-radius:11px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.nav-tab i{font-style:normal}
+.nav-tab.active{background:var(--mark);color:var(--ink)}
+.tab-content{display:none;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:20px;box-shadow:6px 6px 0 #14213d1f}
+.tab-content.active{display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+select,option,input,textarea{font:16px inherit;font-family:inherit;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);background-color:#fff}
+select,input[type=text],textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;max-width:100%}
+::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+input[type=text]{flex:1 1 220px}
+input[type=range]{accent-color:var(--purple);background:transparent;flex:1;min-width:100px}
+.param-group{display:flex;flex:1 1 280px;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.param-group span{color:var(--purple);min-width:28px}
+button,.btn{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+button.secondary,.btn.secondary{background:#e6ebf5;color:var(--ink)}
+button.ghost,.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.field{display:block;font-size:18px;font-weight:800;margin-bottom:10px}
+canvas{width:100%;display:block;border:1.5px solid var(--line);border-radius:14px;background:#fff linear-gradient(#edf1f9 1px,transparent 1px);background-image:linear-gradient(#edf1f9 1px,transparent 1px),linear-gradient(90deg,#edf1f9 1px,transparent 1px);background-size:20px 20px}
+.info-bar{font:12px ui-monospace,monospace;background:var(--ink);color:#fff;border-radius:10px;padding:9px 12px;margin:8px 0 10px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:#fff}
+.card h3{font-size:15px;margin:0 0 10px}
+.tag{display:inline-block;background:var(--mark);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:800;margin:0 6px 6px 0}
+.tag.sub{background:#e6ebf5;color:var(--ink)}
+.tag.p1{background:#dbeafe;color:#1e40af}
+.tag.p2{background:#fce7f3;color:#9d174d}
+.year-block{margin-top:22px;padding-top:16px;border-top:2px dashed var(--line)}
+.year-block:first-of-type{margin-top:10px;padding-top:0;border-top:0}
+.year-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:18px;font-weight:900;color:var(--ink)}
+.year-badge{background:var(--ink);color:#fff;font-size:12px;padding:3px 10px;border-radius:99px;font-weight:800}
+.exam-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.exam-grid{grid-template-columns:1fr 1fr}}
+.exam-card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fafcff;display:flex;flex-direction:column;gap:8px}
+.exam-card h4{margin:0;font-size:15px;line-height:1.4}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.btn-grid .btn{padding:8px 8px;font-size:12px;border-radius:10px;text-align:center}
+.summary-bar{font-size:13px;font-weight:700;color:var(--muted);background:#f3f6fc;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 4px}
+.empty-state{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px}
+@media (max-width:560px){.nav-tab{flex-direction:column;gap:0;font-size:12px;padding:7px 2px}.tab-content{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">PHYSICS MASTER · 물리 장인</div>
+    <h1>필요한 물리 기출,<br><mark>찾아서 바로 열기</mark></h1>
+    <p class="subtitle">2026~2021학년도 물리학Ⅰ·Ⅱ 수능·모평·학평 기출 바로가기 · 운동 실험 · 영상 검색</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="problem" aria-label="기출·문제"><i>📝</i>기출·문제</button>
+      <button type="button" class="nav-tab" data-tab="video" aria-label="영상 검색"><i>🔍</i>영상</button>
+      <button type="button" class="nav-tab" data-tab="simulation" aria-label="실험"><i>🧪</i>실험</button>
+    </div>
+
+    <!-- 1. 기출·문제 탭 -->
+    <div id="tab-problem" class="tab-content active">
+      <label class="field" for="quizRequest">연도별 수능·모의고사 기출 바로 찾기</label>
+      <div class="controls">
+        <input type="text" id="quizRequest" maxlength="100" placeholder="키워드 입력 (예: 빗면, 역학적 에너지, 전자기 유도, 19번)">
+      </div>
+      <div class="controls">
+        <select id="quizYear" aria-label="연도">
+          <option value="">연도 전체</option>
+          <option value="2026">2026년</option>
+          <option value="2025">2025년</option>
+          <option value="2024">2024년</option>
+          <option value="2023">2023년</option>
+          <option value="2022">2022년</option>
+          <option value="2021">2021년</option>
+        </select>
+        <select id="quizSubject" aria-label="과목">
+          <option value="">과목 전체</option>
+          <option value="물리학Ⅰ">물리학Ⅰ</option>
+          <option value="물리학Ⅱ">물리학Ⅱ</option>
+        </select>
+        <select id="quizExam" aria-label="시험">
+          <option value="">시험 전체</option>
+          <option value="수능">수능</option>
+          <option value="9월 모평">9월 모평</option>
+          <option value="6월 모평">6월 모평</option>
+          <option value="3월 학평">3월 학평</option>
+        </select>
+        <button type="button" id="btnResetFilters" class="secondary">↺ 전체 보기</button>
+      </div>
+      <div id="summaryBar" class="summary-bar"></div>
+      <div id="examListOutput"></div>
+    </div>
+
+    <!-- 2. 영상 검색 탭 -->
+    <div id="tab-video" class="tab-content">
+      <label class="field" for="videoQuery">어떤 영상을 찾나요?</label>
+      <div class="controls"><input type="text" id="videoQuery" maxlength="200" placeholder="예: 패러데이 법칙에서 유도 전류 방향 정하기"></div>
+      <div class="controls">
+        <select id="videoCategory" aria-label="영상 유형">
+          <option value="">유형 전체</option>
+          <option value="개념 강의">개념 설명</option>
+          <option value="기출 문제 풀이">문제 풀이 (기출)</option>
+          <option value="실험">실험 영상</option>
+          <option value="애니메이션">애니메이션 설명</option>
+        </select>
+        <select id="videoLevel" aria-label="수준">
+          <option value="">수준 전체</option>
+          <option value="중학 과학">중학생</option>
+          <option value="고등 물리학">고등학생</option>
+          <option value="수능">수능 대비</option>
+          <option value="대학 일반물리">대학 일반물리</option>
+        </select>
+      </div>
+      <div class="controls">
+        <button type="button" id="btnVideoSearch" style="flex:1">YouTube 검색 링크</button>
+      </div>
+      <div id="videoOutput" class="empty-state">검색어를 적고 버튼을 누르면 YouTube 링크를 만들어 드립니다.</div>
+    </div>
+
+    <!-- 3. 시뮬레이션 탭 -->
+    <div id="tab-simulation" class="tab-content">
+      <div class="controls">
+        <label>실험 선택:
+          <select id="simSelect">
+            <option value="acc">등가속도 직선 운동</option>
+            <option value="projectile">포물선 운동</option>
+            <option value="pendulum">단진자 운동</option>
+            <option value="freefall">자유 낙하 &amp; 공기 저항</option>
+            <option value="circular">등속 원운동 &amp; 구심력</option>
+            <option value="wave">파동 중첩 &amp; 간섭</option>
+          </select>
+        </label>
+        <label>배속:
+          <select id="simSpeed">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </label>
+        <button type="button" id="btnSimPlay">▶ 실행</button>
+        <button type="button" id="btnSimReset" class="secondary">↺ 초기화</button>
+      </div>
+      <div class="controls" id="simParamsArea"></div>
+      <div class="canvas-container"><canvas id="simCanvas" height="220"></canvas></div>
+      <div class="info-bar" id="simInfo">t = 0.00s | 실험 준비 완료</div>
+      <div class="canvas-container"><canvas id="graphCanvas" height="120"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // 탭 전환
+  const tabs = document.querySelectorAll('.nav-tab');
+  const contents = document.querySelectorAll('.tab-content');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      const target = $('tab-' + tab.dataset.tab);
+      if (target) target.classList.add('active');
+      if (tab.dataset.tab === 'simulation') setTimeout(initSimulation, 50);
+    });
+  });
+
+  // 1. 연도별(2026~2021) × 시험(수능, 9월 모평, 6월 모평, 3월 학평) × 과목(물리학Ⅰ, 물리학Ⅱ) 전체 기출 목록
+  const YEARS = ['2026', '2025', '2024', '2023', '2022', '2021'];
+  const EXAMS = ['수능', '9월 모평', '6월 모평', '3월 학평'];
+  const SUBJECTS = ['물리학Ⅰ', '물리학Ⅱ'];
+  const EBSI_URL = 'https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperList.ebs';
+
+  function renderPastExams() {
+    const selectedYear = $('quizYear').value;
+    const selectedSubject = $('quizSubject').value;
+    const selectedExam = $('quizExam').value;
+    const keyword = $('quizRequest').value.trim();
+
+    const years = selectedYear ? [selectedYear] : YEARS;
+    const exams = selectedExam ? [selectedExam] : EXAMS;
+    const subjects = selectedSubject ? [selectedSubject] : SUBJECTS;
+
+    const totalCards = years.length * exams.length * subjects.length;
+    $('summaryBar').innerHTML = keyword
+      ? `표시 중: <strong>${years.length}개 연도 · 총 ${totalCards}개 기출 카드</strong> (검색 키워드 <strong>"${esc(keyword)}"</strong> 자동 반영)`
+      : `표시 중: <strong>${years.length}개 연도 · 총 ${totalCards}개 기출 카드</strong> (2026~2021년 전체 기출 바로가기)`;
+
+    const html = years.map(year => {
+      const cards = [];
+      exams.forEach(exam => {
+        subjects.forEach(subject => {
+          const base = `${year}학년도 ${exam} ${subject}`;
+          const queryWithKw = keyword ? `${base} ${keyword}` : base;
+          const pdfUrl = 'https://www.google.com/search?q=' + encodeURIComponent(`${queryWithKw} 문제지 pdf`);
+          const answerUrl = 'https://www.google.com/search?q=' + encodeURIComponent(`${queryWithKw} 정답 해설`);
+          const videoUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`${queryWithKw} 해설`);
+          const subjectClass = subject === '물리학Ⅱ' ? 'p2' : 'p1';
+
+          cards.push(`
+            <article class="exam-card">
+              <div>
+                <span class="tag sub">${esc(year)}학년도</span>
+                <span class="tag">${esc(exam)}</span>
+                <span class="tag ${subjectClass}">${esc(subject)}</span>
+              </div>
+              <h4>${esc(base)}${keyword ? ` · <span style="color:var(--purple)">${esc(keyword)}</span>` : ''}</h4>
+              <div class="btn-grid">
+                <a class="btn" href="${pdfUrl}" target="_blank" rel="noopener">📄 문제지 PDF 검색</a>
+                <a class="btn secondary" href="${answerUrl}" target="_blank" rel="noopener">✅ 정답·해설 검색</a>
+                <a class="btn secondary" href="${videoUrl}" target="_blank" rel="noopener">▶ 해설 강의 보기</a>
+                <a class="btn ghost" href="${EBSI_URL}" target="_blank" rel="noopener">🏛 EBSi 기출 게시판</a>
+              </div>
+            </article>
+          `);
+        });
+      });
+
+      return `
+        <section class="year-block">
+          <div class="year-title">
+            <span>📅 ${esc(year)}년 (${esc(year)}학년도) 기출</span>
+            <span class="year-badge">${cards.length}개</span>
+          </div>
+          <div class="exam-grid">${cards.join('')}</div>
+        </section>
+      `;
+    }).join('');
+
+    $('examListOutput').innerHTML = html;
+  }
+
+  ['quizYear', 'quizSubject', 'quizExam'].forEach(id => $(id).addEventListener('change', renderPastExams));
+  $('quizRequest').addEventListener('input', renderPastExams);
+  $('btnResetFilters').addEventListener('click', () => {
+    $('quizYear').value = '';
+    $('quizSubject').value = '';
+    $('quizExam').value = '';
+    $('quizRequest').value = '';
+    renderPastExams();
+  });
+
+  // 페이지 진입 시 2026~2021년 전체 기출 목록 즉시 표시
+  renderPastExams();
+
+  // 2. 영상 검색 탭
+  const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const link = (href, label) => `<a class="btn" style="text-decoration:none;margin:4px 6px 0 0" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  $('btnVideoSearch').addEventListener('click', () => {
+    const q = $('videoQuery').value.trim();
+    const out = $('videoOutput');
+    if (!q) { out.className = 'empty-state'; out.textContent = '검색어를 입력하세요!'; return; }
+    const type = $('videoCategory').value, level = $('videoLevel').value;
+    const base = [q, level, '물리'].filter(Boolean).join(' ');
+    const kinds = type ? [type] : ['개념 강의', '기출 문제 풀이', '실험', '애니메이션'];
+    out.className = '';
+    out.innerHTML = `<div class="card"><span class="tag">YouTube 검색</span><h3>'${esc(q)}'</h3>
+      ${kinds.map(k => link(yt(base + ' ' + k), k)).join('')}
+      ${link(yt(q + ' physics explained'), '영어 강의')}</div>`;
+  });
+
+  // 3. 시뮬레이션 탭 엔진
+  const simCanvas = $('simCanvas'), ctx = simCanvas ? simCanvas.getContext('2d') : null;
+  const graphCanvas = $('graphCanvas'), gCtx = graphCanvas ? graphCanvas.getContext('2d') : null;
+  let isRunning = false, animId = null, t = 0, historyData = [];
+  const params = { v0: 10, a: 2, theta: 45, L: 1.5, m: 2, k: 0.1, r: 50, omega: 2, waveA: 20 };
+
+  function renderParamsUI() {
+    const area = $('simParamsArea'); if (!area) return;
+    const mode = $('simSelect').value; area.innerHTML = '';
+    if (mode === 'acc') area.innerHTML = `<div class="param-group">초기속도 v₀: <input type="range" id="p_v0" min="0" max="30" value="${params.v0}"><span id="v_v0">${params.v0}</span> m/s</div><div class="param-group">가속도 a: <input type="range" id="p_a" min="0" max="10" value="${params.a}"><span id="v_a">${params.a}</span> m/s²</div>`;
+    else if (mode === 'projectile') area.innerHTML = `<div class="param-group">발사속도 v₀: <input type="range" id="p_v0" min="10" max="50" value="${params.v0}"><span id="v_v0">${params.v0}</span> m/s</div><div class="param-group">발사각 θ: <input type="range" id="p_theta" min="15" max="75" value="${params.theta}"><span id="v_theta">${params.theta}</span>°</div>`;
+    else if (mode === 'pendulum') area.innerHTML = `<div class="param-group">줄 길이 L: <input type="range" id="p_L" min="0.5" max="3" step="0.1" value="${params.L}"><span id="v_L">${params.L}</span>m</div>`;
+    else if (mode === 'freefall') area.innerHTML = `<div class="param-group">질량 m: <input type="range" id="p_m" min="1" max="10" value="${params.m}"><span id="v_m">${params.m}</span>kg</div><div class="param-group">공기저항 k: <input type="range" id="p_k" min="0" max="0.5" step="0.05" value="${params.k}"><span id="v_k">${params.k}</span></div>`;
+    else if (mode === 'circular') area.innerHTML = `<div class="param-group">반지름 R: <input type="range" id="p_r" min="30" max="80" value="${params.r}"><span id="v_r">${params.r}</span>px</div><div class="param-group">각속도 ω: <input type="range" id="p_omega" min="1" max="5" step="0.5" value="${params.omega}"><span id="v_omega">${params.omega}</span> rad/s</div>`;
+    else if (mode === 'wave') area.innerHTML = `<div class="param-group">진폭 A: <input type="range" id="p_waveA" min="5" max="35" value="${params.waveA}"><span id="v_waveA">${params.waveA}</span>px</div>`;
+    area.querySelectorAll('input[type=range]').forEach(input => input.addEventListener('input', e => {
+      const key = e.target.id.replace('p_', ''); params[key] = parseFloat(e.target.value);
+      const valSpan = $(`v_${key}`); if (valSpan) valSpan.textContent = params[key]; resetSim();
+    }));
+  }
+  function resizeCanvas() { if (simCanvas && graphCanvas) { simCanvas.width = simCanvas.clientWidth || 600; graphCanvas.width = graphCanvas.clientWidth || 600; } }
+  function initSimulation() { resizeCanvas(); renderParamsUI(); resetSim(); }
+  function resetSim() {
+    isRunning = false; if (animId) cancelAnimationFrame(animId);
+    if ($('btnSimPlay')) $('btnSimPlay').textContent = '▶ 실행';
+    t = 0; historyData = []; drawSim(); drawGraph();
+    if ($('simInfo')) $('simInfo').textContent = `t = 0.00s | 데이터 준비 완료`;
+  }
+  function drawSim() {
+    if (!ctx) return; const w = simCanvas.width, h = simCanvas.height; ctx.clearRect(0, 0, w, h);
+    const mode = $('simSelect').value;
+    if (mode === 'acc') {
+      const x = params.v0 * t + 0.5 * params.a * t * t, v = params.v0 + params.a * t;
+      ctx.beginPath(); ctx.strokeStyle = '#cbd5e1'; ctx.moveTo(0, h - 30); ctx.lineTo(w, h - 30); ctx.stroke();
+      ctx.beginPath(); ctx.arc(Math.min(30 + x * 3, w - 20), h - 45, 14, 0, Math.PI * 2); ctx.fillStyle = '#2446d8'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[등가속도] t = ${t.toFixed(2)}s | 위치 x = ${x.toFixed(1)}m | 속도 v = ${v.toFixed(1)}m/s`;
+      if (isRunning) historyData.push({t, val: v});
+    } else if (mode === 'projectile') {
+      const rad = params.theta * Math.PI / 180, vx = params.v0 * Math.cos(rad), vy = params.v0 * Math.sin(rad);
+      const x = vx * t * 4, y = (vy * t - 0.5 * 9.8 * t * t) * 4;
+      ctx.beginPath(); ctx.strokeStyle = '#cbd5e1'; ctx.moveTo(0, h - 20); ctx.lineTo(w, h - 20); ctx.stroke();
+      ctx.beginPath(); ctx.arc(30 + x, Math.max(10, h - 20 - y), 10, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[포물선] t = ${t.toFixed(2)}s | x = ${(x/4).toFixed(1)}m | 높이 y = ${Math.max(0, y/4).toFixed(1)}m`;
+      if (isRunning) historyData.push({t, val: Math.max(0, y/4)});
+    } else if (mode === 'pendulum') {
+      const angle = 0.5 * Math.cos((Math.sqrt(9.8 / params.L)) * t), cx = w / 2, cy = 20, length = params.L * 60;
+      const bx = cx + length * Math.sin(angle), by = cy + length * Math.cos(angle);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.strokeStyle = '#475569'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fillStyle = '#10b981'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[단진자] t = ${t.toFixed(2)}s | 각도 θ = ${(angle*180/Math.PI).toFixed(1)}°`;
+      if (isRunning) historyData.push({t, val: angle*20});
+    } else if (mode === 'circular') {
+      const cx = w/2, cy = h/2, angle = params.omega * t, bx = cx + params.r * Math.cos(angle), by = cy + params.r * Math.sin(angle);
+      ctx.beginPath(); ctx.arc(cx, cy, params.r, 0, Math.PI * 2); ctx.strokeStyle = '#e2e8f0'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI * 2); ctx.fillStyle = '#8b5cf6'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[원운동] t = ${t.toFixed(2)}s | 각속도 ω = ${params.omega} rad/s`;
+      if (isRunning) historyData.push({t, val: params.r});
+    } else if (mode === 'freefall') {
+      const m = params.m, k = params.k, g = 9.8;
+      const v = k > 0 ? (m*g/k) * (1 - Math.exp(-k*t/m)) : g*t;
+      const d = k > 0 ? (m*g/k) * (t - (m/k) * (1 - Math.exp(-k*t/m))) : 0.5*g*t*t;
+      ctx.beginPath(); ctx.arc(w/2, Math.min(20 + d*2, h - 14), 12, 0, Math.PI*2); ctx.fillStyle = '#ef4444'; ctx.fill();
+      if ($('simInfo')) $('simInfo').textContent = `[낙하] t = ${t.toFixed(2)}s | 낙하 거리 ${d.toFixed(1)}m | 속도 ${v.toFixed(1)}m/s`;
+      if (isRunning) historyData.push({t, val: v});
+    } else {
+      const A = params.waveA, mid = h/2, y1 = x => A * Math.sin(x*0.04 - t*4), y2 = x => A * Math.sin(x*0.05 + t*4);
+      [[y1,'#93c5fd',1],[y2,'#fca5a5',1],[x => y1(x)+y2(x),'#2446d8',2.5]].forEach(([f,c,lw]) => {
+        ctx.beginPath(); ctx.strokeStyle = c; ctx.lineWidth = lw;
+        for (let x = 0; x <= w; x += 2) x ? ctx.lineTo(x, mid - f(x)) : ctx.moveTo(x, mid - f(x));
+        ctx.stroke();
+      });
+      ctx.lineWidth = 1;
+      if ($('simInfo')) $('simInfo').textContent = `[파동 중첩] t = ${t.toFixed(2)}s | 파랑+빨강 = 보라(합성파)`;
+      if (isRunning) historyData.push({t, val: y1(w/2) + y2(w/2)});
+    }
+  }
+  function drawGraph() {
+    if (!gCtx) return; const w = graphCanvas.width, h = graphCanvas.height; gCtx.clearRect(0, 0, w, h);
+    gCtx.beginPath(); gCtx.strokeStyle = '#e2e8f0'; gCtx.moveTo(30, 10); gCtx.lineTo(30, h - 20); gCtx.lineTo(w - 10, h - 20); gCtx.stroke();
+    if (historyData.length < 2) return;
+    gCtx.beginPath(); gCtx.strokeStyle = '#2446d8'; gCtx.lineWidth = 2;
+    const tMax = Math.max(10, t), vMax = Math.max(1, ...historyData.map(p => Math.abs(p.val)));
+    historyData.forEach((pt, i) => {
+      const gx = 30 + (pt.t / tMax) * (w - 40), gy = (h/2) - (pt.val / vMax) * (h/2 - 20);
+      if (i === 0) gCtx.moveTo(gx, gy); else gCtx.lineTo(gx, gy);
+    });
+    gCtx.stroke();
+  }
+  function loop() { if (!isRunning) return; t += 0.02 * parseFloat($('simSpeed').value || 1); drawSim(); drawGraph(); animId = requestAnimationFrame(loop); }
+  if ($('btnSimPlay')) $('btnSimPlay').addEventListener('click', () => { isRunning = !isRunning; $('btnSimPlay').textContent = isRunning ? '❚❚ 일시정지' : '▶ 실행'; if (isRunning) loop(); });
+  if ($('btnSimReset')) $('btnSimReset').addEventListener('click', resetSim);
+  if ($('simSelect')) $('simSelect').addEventListener('change', () => { renderParamsUI(); resetSim(); });
+  renderParamsUI(); resizeCanvas();
+});
+</script>
+</body>
+</html>
